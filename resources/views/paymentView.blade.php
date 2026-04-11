@@ -10,65 +10,46 @@
 <body>
 
 
-<h2>Add Payment</h2>
+<h1>Payment Form</h1>
 
-<form>
-    <label>Customer Name:</label><br>
-    <input type="text"><br><br>
+<form method="POST" action="/payments/store">
+    @csrf
 
-    <label>Room Number:</label><br>
-    <input type="number"><br><br>
+    <input name="customer_name" placeholder="Customer Name"><br><br>
+    <input name="room_number" placeholder="Room Number"><br><br>
+    <input name="amount" placeholder="Amount"><br><br>
 
-    <label>Amount:</label><br>
-    <input type="text"><br><br>
-
-    <label>Payment Method:</label><br>
-    <select>
+    <select name="payment_method">
         <option>Cash</option>
         <option>GCash</option>
     </select><br><br>
 
-    <button type="submit">Submit Payment</button>
+    <button>Submit Payment</button>
 </form>
 
-<br><br>
+<hr>
 
-<h1>Payment Details</h1>
+<h2>Payment Records</h2>
 
 <table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Customer Name</th>
-            <th>Room Number</th>
-            <th>Amount</th>
-            <th>Payment Method</th>
-            <th>Date</th>
-        </tr>
-    </thead>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Room</th>
+        <th>Amount</th>
+        <th>Method</th>
+    </tr>
 
-    <tbody>
-        <tr>
-            <td>1</td>
-            <td>Jael Bacolot</td>
-            <td>101</td>
-            <td>₱1000</td>
-            <td>Cash</td>
-            <td>April 10, 2026</td>
-        </tr>
-
-        <tr>
-            <td>2</td>
-            <td>Jessa Cantila</td>
-            <td>102</td>
-            <td>₱2000</td>
-            <td>GCash</td>
-            <td>April 11, 2026</td>
-        </tr>
-    </tbody>
-
+    @foreach($payments as $p)
+    <tr>
+        <td>{{ $p->id }}</td>
+        <td>{{ $p->customer_name }}</td>
+        <td>{{ $p->room_number }}</td>
+        <td>{{ $p->amount }}</td>
+        <td>{{ $p->payment_method }}</td>
+    </tr>
+    @endforeach
 </table>
-
 
 </body>
 </html>

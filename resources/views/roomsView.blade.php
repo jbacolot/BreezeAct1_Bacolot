@@ -5,7 +5,7 @@
 </head>
 <body>
 
-<h1>Available Rooms</h1>
+<h1>Room Status</h1>
 
 <table border="1">
     <tr>
@@ -14,17 +14,13 @@
         <th>Status</th>
     </tr>
 
+    @foreach($rooms as $r)
     <tr>
-        <td>101</td>
-        <td>Single</td>
-        <td>Available</td>
+        <td>{{ $r->room_number }}</td>
+        <td>{{ $r->type }}</td>
+        <td>{{ $r->status }}</td>
     </tr>
-
-    <tr>
-        <td>102</td>
-        <td>Double</td>
-        <td>Occupied</td>
-    </tr>
+    @endforeach
 </table>
 
 </body>

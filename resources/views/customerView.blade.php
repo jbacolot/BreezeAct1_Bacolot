@@ -8,45 +8,26 @@
 </head>
 <body>
 
-<h1>Customer Information</h1>
+<h1>Customer Records</h1>
 
 <table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th>Contact Number</th>
-            <th>Email</th>
-        </tr>
-    </thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Contact</th>
+        <th>Email</th>
+    </tr>
 
-    <tbody>
-        <tr>
-            <td>1</td>
-            <td>Jael Bacolot</td>
-            <td>Panacan, Davao</td>
-            <td>0999999999</td>
-            <td>jaelmomoi@gmail.com</td>
-        </tr>
-
-        <tr>
-            <td>2</td>
-            <td>Jessa Cantila</td>
-            <td>Mintal, Davao</td>
-            <td>0888888888</td>
-            <td>jessamae@gmail.com</td>
-        </tr>
-
-        <tr>
-            <td>3</td>
-            <td>Wenafe Magayawa</td>
-            <td>Buhangin, Davao</td>
-            <td>0777777777</td>
-            <td>wena@gmail.com</td>
-        </tr>
-    </tbody>
+    @foreach($customers as $c)
+    <tr>
+        <td>{{ $c->id }}</td>
+        <td>{{ $c->name }}</td>
+        <td>{{ $c->address }}</td>
+        <td>{{ $c->contact_number }}</td>
+        <td>{{ $c->email }}</td>
+    </tr>
+    @endforeach
 </table>
-
 </body>
 </html>

@@ -11,52 +11,34 @@
 </head>
 <body>
 
-<h1>Booking List</h1>
+<h1>All Bookings</h1>
+
 
 <table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Customer Name</th>
-            <th>Room Number</th>
-            <th>Room Type</th>
-            <th>Check-in Date</th>
-            <th>Check-out Date</th>
-        </tr>
-    </thead>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Room</th>
+        <th>Type</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+        <th>Action</th>
+    </tr>
 
-    <tbody>
-        <tr>
-            <td>1</td>
-            <td>Jael Bacolot</td>
-            <td>101</td>
-            <td>Single</td>
-            <td>04/08/2026</td>
-            <td>04/10/2026</td>
-        </tr>
-
-        <tr>
-            <td>2</td>
-            <td>Jessa Cantila</td>
-            <td>102</td>
-            <td>Double</td>
-            <td>04/09/2026</td>
-            <td>04/11/2026</td>
-        </tr>
-
-        <tr>
-            <td>3</td>
-            <td>Wenafe Magayawa</td>
-            <td>103</td>
-            <td>Suite</td>
-            <td>04/11/2026</td>
-            <td>04/12/2026</td>
-        </tr>
-
-        
-    </tbody>
-
+    @foreach($bookings as $b)
+    <tr>
+        <td>{{ $b->id }}</td>
+        <td>{{ $b->customer_name }}</td>
+        <td>{{ $b->room_number }}</td>
+        <td>{{ $b->room_type }}</td>
+        <td>{{ $b->checkin_date }}</td>
+        <td>{{ $b->checkout_date }}</td>
+        <td>
+            <a href="/bookings/edit/{{ $b->id }}">Edit</a>
+            <a href="/bookings/delete/{{ $b->id }}">Delete</a>
+        </td>
+    </tr>
+    @endforeach
 </table>
-
 </body>
 </html>

@@ -8,35 +8,22 @@
     <title>Booking Form</title>
 </head>
 <body>
-    <h1>Add Booking</h1>
-    <form>
-        <label>Customer Name:</label><br>
-        <input type="text" ><br><br>
+    <h1>Booking Form</h1>
 
-        <label>Checkin Date:</label><br>
-        <input type="date" ><br><br>
+<form method="POST" action="/bookings/store">
+    @csrf
 
-        <label>Checkout Date:</label><br>
-        <input type="date" ><br><br>
+    <input name="customer_name" placeholder="Customer Name"><br><br>
+    <input name="room_number" placeholder="Room Number"><br><br>
+    <input name="room_type" placeholder="Room Type"><br><br>
+    <input type="date" name="checkin_date"><br><br>
+    <input type="date" name="checkout_date"><br><br>
+    <input name="address" placeholder="Address"><br><br>
+    <input name="contact_number" placeholder="Contact Number"><br><br>
+    <input name="email" placeholder="Email"><br><br>
 
-        <label>Room Number:</label><br>
-        <input type="number" ><br><br>
-
-        <label>Room Type:</label><br>
-        <input type="text" ><br><br>
-
-        <label>Address:</label><br>
-        <input type="text"><br><br>
-
-        <label>:Contact Number:</label><br>
-        <input type="number"><br><br>
-
-        <label>:Email:</label><br>
-        <input type="email"><br><br>
-
-        <button type="submit">Save</button>
-    </form>
-    
+    <button type="submit">Submit Booking</button>
+</form>
     
 </body>
 </html>

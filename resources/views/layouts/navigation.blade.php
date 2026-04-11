@@ -15,6 +15,28 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('bookingView')" :active="request()->routeIs('bookingView')">
+                        {{ __('Booking') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('bookingListView')" :active="request()->routeIs('bookingListView')">
+                        {{ __('BookingList') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('roomsView')" :active="request()->routeIs('roomsView')">
+                        {{ __('Room') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('customerView')" :active="request()->routeIs('customerView')">
+                        {{ __('Customer') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('paymentView')" :active="request()->routeIs('paymentView')">
+                        {{ __('Payment') }}
+                    </x-nav-link>
+
+                    
                 </div>
             </div>
 
